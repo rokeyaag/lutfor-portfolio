@@ -1602,3 +1602,16 @@ body{
   box-shadow: 0 20px 45px rgba(244, 63, 94, 0.25), 0 0 35px rgba(245, 158, 11, 0.25) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(244, 63, 94, 0.06), rgba(245, 158, 11, 0.06)) !important;
 }
+
+/* RukuTalk AI Card Hover - Matching Emerald / Cyan-Teal Glow */
+.project-card.rukutalk-card {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card.rukutalk-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(16, 185, 129, 0.75) !important;
+  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.25), 0 0 35px rgba(56, 189, 248, 0.25) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(16, 185, 129, 0.06), rgba(56, 189, 248, 0.06)) !important;
+}
