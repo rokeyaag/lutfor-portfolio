@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RelayGrid — Interactive Demo | Lutfor Rahman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #111b33 0%, #050816 70%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      padding: 28px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-link:hover { border-color: rgba(245,158,11,0.5); color: #fff; }
+    .ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(245,158,11,0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245,158,11,0.35);
+    }
+    .ext-btn.gh {
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.12);
+    }
+    .layout {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: minmax(280px, 410px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .game-shell {
+      background: #0f172a;
+      border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .g-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .g-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(245,158,11,0.5);
+    }
+    .g-title { font-size: 1rem; font-weight: 800; }
+    .g-sub { font-size: 0.74rem; color: #94a3b8; }
+    .g-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-box {
+      background: #1e293b;
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 12px;
+      padding: 7px 6px;
+    }
+    .stat-lbl { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-val { font-size: 0.9rem; font-weight: 800; margin-top: 2px; }
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 8px;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+    }
+    .cell {
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .cell:active { transform: scale(0.94); }
+    .cell.wall { background: #020617; border-color: #1e293b; cursor: default; }
+    .cell.emitter { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.7); cursor: default; }
+    .cell.target { background: #0b1120; border-color: rgba(56,189,248,0.45); cursor: default; }
+    .cell.target.lit { background: rgba(16,185,129,0.18); border: 2px solid #10b981; }
+    .cell.mirror { border: 2px solid #f59e0b; background: rgba(245,158,11,0.1); }
+    .beam-svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      pointer-events: none;
+    }
+    .controls { display: flex; gap: 8px; }
+    .ctrl-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .ctrl-btn.solved {
+      flex: 2;
+      background: #10b981;
+      color: #020617;
+      border-color: #10b981;
+    }
+    .status-msg {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      min-height: 18px;
+    }
+    .info-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .info-card h1 { font-size: 1.75rem; font-weight: 800; }
+    .info-card p { color: #cbd5e1; line-height: 1.65; font-size: 0.94rem; }
+    .spec-list { display: grid; gap: 10px; }
+    .spec-item {
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    .spec-item strong { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="projects.html">
+      <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
+    <div class="ext-links">
+      <a class="ext-btn" href="https://developers.reddit.com/apps/lutfor-relaygrid" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-reddit"></i> Devvit App
+      </a>
+      <a class="ext-btn gh" href="https://github.com/rokeyaag/lutfor-relaygrid" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i> GitHub Repo
+      </a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="game-shell">
+      <div class="g-head">
+        <div class="g-title-wrap">
+          <img src="../images/relaygrid-logo.png?v=1" alt="RelayGrid Logo" class="g-logo">
+          <div>
+            <div class="g-title">RelayGrid #17 · Playable Preview</div>
+            <div class="g-sub">2026-11-27 · Tactical Mode</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g-stats">
+        <div class="stat-box">
+          <div class="stat-lbl">Mirrors</div>
+          <div class="stat-val" id="m-count">0 / 6</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Par Target</div>
+          <div class="stat-val" style="color:#fbbf24">4 Mirrors</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Nodes Lit</div>
+          <div class="stat-val" id="n-count" style="color:#38bdf8">0 / 2</div>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-grid" id="board"></div>
+        <svg class="beam-svg" viewBox="0 0 600 600" id="beam-svg"></svg>
+      </div>
+
+      <div class="status-msg" id="status-msg">Tap any open tile to cycle / or \ mirrors.</div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="undo-btn" type="button">Undo</button>
+        <button class="ctrl-btn" id="reset-btn" type="button">Reset</button>
+        <button class="ctrl-btn" id="solve-btn" type="button">0/2 Lit</button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h1>RelayGrid — Daily Signal Puzzle</h1>
+      <p>
+        Built natively for <strong>Reddit's Game of the Day Hackathon</strong> using <strong>Devvit Web</strong>
+        (React 19, Tailwind CSS 4, Hono, and Redis). Every day at 00:00 UTC, players receive the same
+        deterministic 6×6 grid and compete to power every glowing relay node in Par moves or fewer.
+      </p>
+      <div class="spec-list">
+        <div class="spec-item"><strong>Try It Right Here:</strong> Tap empty tiles on the left to angle <code>/</code> and <code>\</code> mirrors and illuminate both cyan nodes in 4 mirrors.</div>
+        <div class="spec-item"><strong>400-Day Verified Solver:</strong> Constructive generator paired with an exact beam-guided solver ensures 100% solvability with zero trivial shortcuts.</div>
+        <div class="spec-item"><strong>Zero-Trust Server Security:</strong> Server-authoritative move re-simulation, authenticated <code>context.userId</code>, per-user rate limits, and Redis idempotency locks.</div>
+        <div class="spec-item"><strong>Reddit Community Loop:</strong> Daily UTC post scheduler, streak tracking, live score percentiles, and spoiler-free comment share cards.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WALLS = new Set(['1,3','2,0','2,1','3,0','3,3','5,3']);
+    const TARGETS = new Set(['0,0','1,5']);
+    const EMITTER = { row: 4, col: 5, dir: 'W' };
+    const DELTA = { N: [-1,0], E: [0,1], S: [1,0], W: [0,-1] };
+    const SLASH = { N: 'E', E: 'N', S: 'W', W: 'S' };
+    const BSLASH = { N: 'W', W: 'N', S: 'E', E: 'S' };
+
+    let mirrors = new Map();
+    let history = [];
+
+    function simulate() {
+      let r = EMITTER.row, c = EMITTER.col, d = EMITTER.dir;
+      const segs = [];
+      const litTargets = new Set();
+      const visited = new Set();
+      for (let i = 0; i < 120; i++) {
+        const [dr, dc] = DELTA[d];
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nr >= 6 || nc < 0 || nc >= 6) break;
+        const st = `${nr},${nc},${d}`;
+        if (visited.has(st)) break;
+        visited.add(st);
+        const key = `${nr},${nc}`;
+        if (WALLS.has(key)) break;
+        segs.push([r, c, nr, nc]);
+        if (TARGETS.has(key)) litTargets.add(key);
+        const m = mirrors.get(key);
+        if (m === '/') d = SLASH[d];
+        else if (m === '\\') d = BSLASH[d];
+        r = nr; c = nc;
+      }
+      return { segs, litTargets, solved: litTargets.size === TARGETS.size };
+    }
+
+    function render() {
+      const sim = simulate();
+      const board = document.getElementById('board');
+      const svg = document.getElementById('beam-svg');
+      board.innerHTML = '';
+      svg.innerHTML = '';
+
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 6; c++) {
+          const key = `${r},${c}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cell';
+          if (WALLS.has(key)) {
+            btn.classList.add('wall');
+            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#334155"/></svg>';
+          } else if (r === EMITTER.row && c === EMITTER.col) {
+            btn.classList.add('emitter');
+            btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 40 40" style="transform:rotate(270deg)"><circle cx="20" cy="22" r="8" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="2.5"/><path d="M20 5L27 16H13Z" fill="#f59e0b"/></svg>';
+          } else if (TARGETS.has(key)) {
+            btn.classList.add('target');
+            const isLit = sim.litTargets.has(key);
+            if (isLit) btn.classList.add('lit');
+            const col = isLit ? '#10b981' : '#38bdf8';
+            btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="${isLit ? col : 'none'}" fill-opacity="0.25" stroke="${col}" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="${col}"/></svg>`;
+          } else {
+            const m = mirrors.get(key);
+            if (m) {
+              btn.classList.add('mirror');
+              btn.innerHTML = m === '/'
+                ? '<svg width="26" height="26" viewBox="0 0 40 40"><line x1="9" y1="31" x2="31" y2="9" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/></svg>'
+                : '<svg width="26" height="26" viewBox="0 0 40 40"><line x1="9" y1="9" x2="31" y2="31" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/></svg>';
+            }
+            btn.addEventListener('click', () => {
+              const cur = mirrors.get(key);
+              if (!cur && mirrors.size >= 6) return;
+              history.push(new Map(mirrors));
+              if (!cur) mirrors.set(key, '/');
+              else if (cur === '/') mirrors.set(key, '\\');
+              else mirrors.delete(key);
+              render();
+            });
+          }
+          board.appendChild(btn);
+        }
+      }
+
+      const color = sim.solved ? '#10b981' : '#f59e0b';
+      for (const [r1, c1, r2, c2] of sim.segs) {
+        const x1 = c1 * 100 + 50, y1 = r1 * 100 + 50;
+        const x2 = c2 * 100 + 50, y2 = r2 * 100 + 50;
+        svg.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round"/>`;
+        svg.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-opacity="0.95" stroke-width="5" stroke-linecap="round"/>`;
+      }
+
+      document.getElementById('m-count').textContent = `${mirrors.size} / 6`;
+      const nc = document.getElementById('n-count');
+      nc.textContent = `${sim.litTargets.size} / 2`;
+      nc.style.color = sim.solved ? '#10b981' : '#38bdf8';
+
+      const sb = document.getElementById('solve-btn');
+      const msg = document.getElementById('status-msg');
+      if (sim.solved) {
+        sb.className = 'ctrl-btn solved';
+        sb.textContent = mirrors.size <= 4 ? 'Optimal Par! ⚡' : `Solved (${mirrors.size})`;
+        msg.textContent = mirrors.size <= 4 ? 'Optimal Par achieved in 4 mirrors!' : 'All nodes lit! Can you solve it in 4 mirrors?';
+      } else {
+        sb.className = 'ctrl-btn';
+        sb.textContent = `${sim.litTargets.size}/2 Lit`;
+        msg.textContent = 'Tap any open tile to cycle / or \\ mirrors.';
+      }
+    }
+
+    document.getElementById('undo-btn').addEventListener('click', () => {
+      if (history.length > 0) { mirrors = history.pop(); render(); }
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (mirrors.size > 0) { history.push(new Map(mirrors)); mirrors = new Map(); render(); }
+    });
+    render();
+  </script>
+</body>
+</html>
