@@ -349,3 +349,16 @@ a{
   box-shadow: 0 20px 45px rgba(15, 118, 110, 0.32), 0 0 35px rgba(45, 212, 191, 0.25) !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(15, 118, 110, 0.08), rgba(20, 184, 166, 0.06)) !important;
 }
+
+/* ClassArena Card Hover - Indigo / Emerald Glow */
+.project-card.classarena-card {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card.classarena-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(129, 140, 248, 0.85) !important;
+  box-shadow: 0 20px 45px rgba(99, 102, 241, 0.28), 0 0 35px rgba(16, 185, 129, 0.24) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(99, 102, 241, 0.08), rgba(16, 185, 129, 0.06)) !important;
+}
