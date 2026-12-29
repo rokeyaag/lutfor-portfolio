@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Box Helper — SPECS AR Demo | Lutfor Rahman</title>
+  <meta name="description" content="Hands-free spatial AR medicine companion for Snap SPECS (Lens Studio 5.26, UIKit 4.0, InteractionKit 4.0, 6/6 LEAF tests passed).">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #070b14; color: #e2e8f0; }
+    .glass { background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="images/medicine-box-helper-logo.png?v=1" alt="Medicine Box Helper" class="w-10 h-10 rounded-xl border border-teal-400/60">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Medicine Box Helper</h1>
+          <p class="text-xs text-teal-300">Snap SPECS AR • Lens Studio 5.26</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/rokeyaag/specs-medicine-box-helper" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition">
+          <i class="fa-brands fa-github"></i> GitHub Repo
+        </a>
+        <a href="index.html"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 text-xs sm:text-sm font-semibold border border-teal-400/40 transition">
+          <i class="fa-solid fa-arrow-left"></i> Portfolio
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-10">
+    <section class="glass rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-400/30 mb-2">
+            Narrated Preview Walkthrough • 1m 43s
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Interactive Preview Demo Video</h2>
+        </div>
+        <a href="assets/demo/medicine-box-helper-demo.mp4" download
+           class="text-xs text-slate-400 hover:text-teal-300 inline-flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-download"></i> Download MP4 (12.8 MB)
+        </a>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden bg-slate-950 border border-teal-500/30">
+        <video controls playsinline preload="metadata" poster="images/medicine-box-helper-cover.jpg?v=1" class="w-full aspect-video bg-black">
+          <source src="assets/demo/medicine-box-helper-demo.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-teal-300 uppercase tracking-wider mb-2">Why SPECS AR?</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          When both hands are busy opening a medicine box and holding bottles, picking up a phone is awkward. Medicine Box Helper anchors due-dose highlights in the compartments and places a readable dosage card right beside your hand.
+        </p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-teal-300 uppercase tracking-wider mb-2">Tech Stack</h3>
+        <ul class="text-sm text-slate-300 space-y-1.5">
+          <li>• Lens Studio 5.26.0 (Target: Spectacles)</li>
+          <li>• InteractionKit 4.0.0 &amp; UIKit 4.0.0 (System3)</li>
+          <li>• Procedural PBR GLBs &amp; WAV SFX</li>
+          <li>• Modular TypeScript (`Assets/Scripts/`)</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-emerald-300 uppercase tracking-wider mb-2">LEAF 4.0 Verification (6 / 6)</h3>
+        <ul class="text-xs text-slate-300 space-y-1.5">
+          <li>✅ Initial closed state &amp; hidden card</li>
+          <li>✅ Open lid &amp; due-dose ring highlights</li>
+          <li>✅ Taken / Put Back clears card &amp; updates due count</li>
+          <li>✅ Direct drag-lift &amp; drop-back inside box</li>
+          <li>✅ Noon / Night dose switching</li>
+          <li>✅ IKBodyInteractor reachability check</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold text-white mb-4">Preview Captures</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/01-initial-closed-box.jpg" alt="Closed box at start" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">1. Uncluttered Start State (Morning • 2 of 2 due)</p>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/02-open-box-due-highlights.jpg" alt="Open box with due rings" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">2. Open Lid &amp; Glowing Morning Due Highlights</p>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/03-inspect-medicine-prescription-card.jpg" alt="Prescription card for Lisinopril 10mg" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">3. Lift Bottle to Read Prescription Card</p>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/04-after-taken-updated-dose.jpg" alt="Updated dose after Taken" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">4. Mark Taken Clears Highlight &amp; Updates Counter</p>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/05-switch-noon-schedule.jpg" alt="Noon schedule due rings" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">5. Switch Schedule to Noon Dose</p>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <img src="images/medicine-box/06-noon-medicine-details.jpg" alt="Vitamin D3 prescription card" class="w-full h-72 object-cover">
+          <p class="p-3 text-xs text-slate-300 font-medium">6. Inspect Noon Medicine (Vitamin D3 1000IU)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
